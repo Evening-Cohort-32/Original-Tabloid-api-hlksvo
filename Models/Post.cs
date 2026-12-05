@@ -32,10 +32,10 @@ public class Post
 
     public Category Category { get; set; }
 
-    // public List<Comment> Comments { get; set; } = new();
+    public List<Comment> Comments { get; set; } = new();
 
-    //  public List<PostReaction> PostReactions { get; set; } = new();
+    public List<PostReaction> PostReactions { get; set; } = new();
 
-    //  public List<PostTag> PostTags { get; set; } = new();
+    public List<PostTag> PostTags { get; set; } = new();
 
 }
