@@ -1,0 +1,10 @@
+namespace Tabloid.Models;
+
+public class PostReaction
+{
+    public int Id                       { get; set; }
+    public int PostId                   { get; set; }
+    public int UserProfileId            { get; set; }
+    public int ReactionTypeId           { get; set; }
+    public ReactionType ReactionType    { get; set; }
+}
