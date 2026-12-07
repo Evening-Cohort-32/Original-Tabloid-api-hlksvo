@@ -10,32 +10,30 @@ public class UserProfile
 
     [Required]
     [MaxLength(50)]
-    public string FirstName { get; set; }
-
+    public string FirstName             { get; set; }
     [Required]
     [MaxLength(50)]
-    public string LastName { get; set; }
+    public string LastName              { get; set; }
 
     [NotMapped]
-    public string UserName { get; set; }
-
+    public string UserName              { get; set; }
     [NotMapped]
-    public string Email { get; set; }
+    public string Email                 { get; set; }
 
-    public DateTime CreateDateTime { get; set; }
+    public DateTime CreateDateTime      { get; set; }
 
     [DataType(DataType.Url)]
     [MaxLength(255)]
-    public string ImageLocation { get; set; }
+    public string ImageLocation         { get; set; }
 
     [NotMapped]
-    public List<string> Roles { get; set; }
+    public List<string> Roles           { get; set; }
 
-    public string IdentityUserId { get; set; }
+    public string IdentityUserId        { get; set; }
 
     // Never send the IdentityUser to the client. It includes the PasswordHash.
     [JsonIgnore]
-    public IdentityUser IdentityUser { get; set; }
+    public IdentityUser IdentityUser    { get; set; }
 
     public string FullName
     {
