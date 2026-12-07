@@ -6,6 +6,7 @@ public class PostDTO
     public int UserProfileId                    { get; set; }
     public int? CategoryId                      { get; set; }
 
+    public string HeaderImage                   { get; set; }
     public string Title                         { get; set; }
     public string Content                       { get; set; }
 
