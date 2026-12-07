@@ -7,4 +7,6 @@ public class SubscriptionDTO
     public int AuthorId             { get; set; }
 
     public DateTime BeginDateTime   { get; set; }
+
+    public DateTime? EndDateTime    { get; set; }
 }
