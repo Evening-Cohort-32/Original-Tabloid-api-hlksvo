@@ -246,5 +246,10 @@ public class TabloidDbContext : IdentityDbContext<IdentityUser>
                 IdentityUserId = "d224a03d-bf0c-4a05-b728-e3521e45d74d",
             }
         });
+
+        modelBuilder.Entity<Tag>().HasData(new Tag[]
+        {
+            //seed data here
+        });
     }
 }
