@@ -9,7 +9,8 @@ public class TabloidDbContext : IdentityDbContext<IdentityUser>
 {
     private readonly IConfiguration _configuration;
 
-    public DbSet<UserProfile> UserProfiles { get; set; }
+    public DbSet<UserProfile> UserProfiles  { get; set; }
+    public DbSet<Tag> Tags                  { get; set; }
 
 
     public TabloidDbContext(DbContextOptions<TabloidDbContext> context, IConfiguration config) : base(context)
@@ -173,6 +174,11 @@ public class TabloidDbContext : IdentityDbContext<IdentityUser>
                 ImageLocation = "https://robohash.org/hicnihilipsa.png?size=150x150&set=set1",
                 IdentityUserId = "d224a03d-bf0c-4a05-b728-e3521e45d74d",
             }
+        });
+
+        modelBuilder.Entity<Tag>().HasData(new Tag[]
+        {
+            //seed data here
         });
     }
 }
