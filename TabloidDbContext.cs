@@ -5,11 +5,20 @@ using Tabloid.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace Tabloid.Data;
+
 public class TabloidDbContext : IdentityDbContext<IdentityUser>
 {
     private readonly IConfiguration _configuration;
 
     public DbSet<UserProfile> UserProfiles { get; set; }
+    public DbSet<Post> Posts { get; set; }
+    public DbSet<Category> Categories { get; set; }
+    public DbSet<Comment> Comments { get; set; }
+    public DbSet<Subscription> Subscriptions { get; set; }
+    public DbSet<PostReaction> PostReactions { get; set; }
+    public DbSet<ReactionType> ReactionTypes { get; set; }
+    public DbSet<Tag> Tags { get; set; }
+    public DbSet<PostTag> PostTags { get; set; }
 
 
     public TabloidDbContext(DbContextOptions<TabloidDbContext> context, IConfiguration config) : base(context)
@@ -35,6 +44,69 @@ public class TabloidDbContext : IdentityDbContext<IdentityUser>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.Entity<Post>()
+            .HasOne(p => p.Category)
+            .WithMany()
+            .HasForeignKey(p => p.CategoryId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        modelBuilder.Entity<Post>()
+            .HasOne(p => p.UserProfile)
+            .WithMany()
+            .HasForeignKey(p => p.UserProfileId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Subscription>()
+            .HasOne(s => s.Subscriber)
+            .WithMany()
+            .HasForeignKey(s => s.SubscriberId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Subscription>()
+            .HasOne(s => s.Author)
+            .WithMany()
+            .HasForeignKey(s => s.AuthorId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Comment>()
+            .HasOne(c => c.UserProfile)
+            .WithMany()
+            .HasForeignKey(c => c.UserProfileId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Comment>()
+            .HasOne(c => c.Post)
+            .WithMany(p => p.Comments)
+            .HasForeignKey(c => c.PostId);
+
+        modelBuilder.Entity<PostReaction>()
+            .HasOne(r => r.UserProfile)
+            .WithMany()
+            .HasForeignKey(r => r.UserProfileId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<PostReaction>()
+            .HasOne(r => r.Post)
+            .WithMany(p => p.PostReactions)
+            .HasForeignKey(r => r.PostId);
+
+        modelBuilder.Entity<PostReaction>()
+            .HasOne(r => r.ReactionType)
+            .WithMany()
+            .HasForeignKey(r => r.ReactionTypeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<PostTag>()
+            .HasOne(t => t.Post)
+            .WithMany(p => p.PostTags)
+            .HasForeignKey(t => t.PostId);
+
+        modelBuilder.Entity<PostTag>()
+            .HasOne(t => t.Tag)
+            .WithMany()
+            .HasForeignKey(t => t.TagId);
+
+
 
         modelBuilder.Entity<IdentityRole>().HasData(new IdentityRole
         {
