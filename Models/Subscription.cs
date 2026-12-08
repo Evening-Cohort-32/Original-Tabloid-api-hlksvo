@@ -2,13 +2,10 @@ namespace Tabloid.Models;
 
 public class Subscription
 {
-    public int Id { get; set; }
+    public int Id                   { get; set; }
+    public int SubscriberId         { get; set; }
+    public int AuthorId             { get; set; }
 
-    public int SubscriberId { get; set; }
-
-    public int AuthorId { get; set; }
-
-    public DateTime BeginDateTime { get; set; }
-
-    public DateTime? EndDateTime { get; set; }
+    public DateTime BeginDateTime   { get; set; }
+    public DateTime? EndDateTime    { get; set; }
 }

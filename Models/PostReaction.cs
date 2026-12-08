@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations.Schema;
+
 namespace Tabloid.Models;
 
 public class PostReaction
@@ -6,5 +8,7 @@ public class PostReaction
     public int PostId                   { get; set; }
     public int UserProfileId            { get; set; }
     public int ReactionTypeId           { get; set; }
+
+    [ForeignKey("ReactionTypeId")]
     public ReactionType ReactionType    { get; set; }
 }
