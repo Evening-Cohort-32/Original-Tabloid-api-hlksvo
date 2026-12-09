@@ -18,6 +18,7 @@ public class TagController : ControllerBase
     }
 
     [HttpGet]
+    //Can add Authorization later
     public IActionResult GetTags()
     {
         return Ok(_dbContext
@@ -31,6 +32,7 @@ public class TagController : ControllerBase
     }
 
     [HttpPost]
+    //Can add Authorization later
     public IActionResult CreateTag(Tag tag)
     {
         if (string.IsNullOrWhiteSpace(tag.Name))
@@ -42,5 +44,47 @@ public class TagController : ControllerBase
         _dbContext.SaveChanges();
 
         return Created($"/api/tag/{tag.Id}", tag);
+    }
+
+    [HttpDelete("{id}")]
+    //Can add Authorization later
+    public IActionResult DeleteTag(int id)
+    {
+        Tag tag = _dbContext
+            .Tags
+            .SingleOrDefault(t => t.Id == id);
+
+        if (tag == null)
+        {
+            return NotFound();
+        }
+
+        _dbContext.Tags.Remove(tag);
+        _dbContext.SaveChanges();
+
+        return NoContent();
+    }
+
+    [HttpPut("{id}")]
+    // Can add Authorization later (just like the rest of them, what did ya expect?)
+    public IActionResult UpdateTag(Tag tag, int id)
+    {
+        Tag tagToUpdate = _dbContext
+            .Tags
+            .SingleOrDefault(t => t.Id == id);
+        if (tagToUpdate == null)
+        {
+            return NotFound();
+        }
+        else if (id != tag.Id)
+        {
+            return BadRequest();
+        }
+
+        tagToUpdate.Name = tag.Name;
+
+        _dbContext.SaveChanges();
+
+        return NoContent();
     }
 }
