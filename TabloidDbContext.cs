@@ -249,7 +249,16 @@ public class TabloidDbContext : IdentityDbContext<IdentityUser>
 
         modelBuilder.Entity<Tag>().HasData(new Tag[]
         {
-            //seed data here
+            new Tag
+            {
+                Id = 1,
+                Name = "Pasta"
+            },
+            new Tag
+            {
+                Id = 2,
+                Name = "Eggs"
+            }
         });
     }
 }
