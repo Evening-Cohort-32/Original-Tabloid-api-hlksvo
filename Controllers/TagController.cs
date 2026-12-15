@@ -37,7 +37,7 @@ public class TagController : ControllerBase
     {
         if (string.IsNullOrWhiteSpace(tag.Name))
         {
-            return (IActionResult)Results.BadRequest("Tag name is required");
+            return BadRequest("Tag name is required");
         }
 
         _dbContext.Tags.Add(tag);
